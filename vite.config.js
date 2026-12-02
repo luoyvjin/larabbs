@@ -8,4 +8,11 @@ export default defineConfig({
       refresh: true,
     }),
   ],
+  server: {
+    host: '0.0.0.0',
+    port: 5173,
+    strictPort: true,
+    // 容器里监听 0.0.0.0，但浏览器要访问 localhost
+    origin: 'http://localhost:5173',
+  },
 });
