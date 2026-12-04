@@ -8,16 +8,13 @@
 
         <div class="col-lg-3 d-none d-lg-block user-info">
             <div class="card">
-                <div class="bg-secondary bg-opacity-10 d-flex align-items-center justify-content-center py-5 rounded-top">
-                    <i class="fas fa-user fa-5x text-secondary opacity-50"></i>
-                </div>
+                <img src="{{ $user->avatar }}" alt="{{ $user->name }}" class="card-img-top" width="200">
                 <div class="card-body">
                     <h5><strong>个人简介</strong></h5>
                     <p>{{ $user->introduction }}</p>
                     <hr>
                     <h5><strong>注册于</strong></h5>
-                    {{ dd($user->created_at) }}
-                    <p>{{ $user->created_at->diffForHumans() }}</p>
+                    <p>{{ $user->created_at->format('Y年m月d日') }}</p>
                 </div>
             </div>
         </div>

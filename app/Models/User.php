@@ -24,6 +24,7 @@ class User extends Authenticatable implements MustVerifyEmail
         'email',
         'password',
         'introduction',
+        'avatar',
     ];
 
     /**
@@ -44,4 +45,23 @@ class User extends Authenticatable implements MustVerifyEmail
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
+
+    /**
+     * 头像访问器：没有上传头像时返回一个内联 SVG 默认头像。
+     * 用 data-url 而非外链，避免 CDN 403 问题。
+     */
+    public function getAvatarAttribute($value)
+    {
+        if ($value) {
+            return $value;
+        }
+
+        $svg = '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">'
+            . '<rect width="200" height="200" fill="#e9ecef"/>'
+            . '<circle cx="100" cy="78" r="36" fill="#adb5bd"/>'
+            . '<path d="M38 180 c0-36 28-62 62-62 s62 26 62 62 z" fill="#adb5bd"/>'
+            . '</svg>';
+
+        return 'data:image/svg+xml;base64,' . base64_encode($svg);
+    }
 }
