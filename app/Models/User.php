@@ -64,4 +64,9 @@ class User extends Authenticatable implements MustVerifyEmail
 
         return 'data:image/svg+xml;base64,' . base64_encode($svg);
     }
+
+    public function topics()
+    {
+        return $this->hasMany(Topic::class);
+    }
 }
