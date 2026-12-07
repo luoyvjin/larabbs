@@ -16,6 +16,8 @@ return new class extends Migration
 
     public function down()
     {
+        // base64 头像远超 255 字符，先清空再收缩列，否则 migrate:refresh 回滚会报 Data too long
+        DB::statement('UPDATE users SET avatar = NULL');
         DB::statement('ALTER TABLE users MODIFY avatar VARCHAR(255) NULL');
     }
 };

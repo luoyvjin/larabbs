@@ -11,8 +11,14 @@ class TopicFactory extends Factory
 
     public function definition()
     {
+        $sentence = fake()->sentence();
+
         return [
-            // $this->faker->name,
+            'title' => $sentence,
+            'body' => fake()->text(),
+            'excerpt' => $sentence,
+            'user_id' => fake()->randomElement(range(1, 10)),
+            'category_id' => fake()->randomElement(range(1, 4)),
         ];
     }
 }

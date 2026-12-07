@@ -14,11 +14,8 @@ class DatabaseSeeder extends Seeder
      */
     public function run()
     {
-        // \App\Models\User::factory(10)->create();
-
-        // \App\Models\User::factory()->create([
-        //     'name' => 'Test User',
-        //     'email' => 'test@example.com',
-        // ]);
+        // 顺序不能反：话题需要引用用户作为作者
+        $this->call(UsersTableSeeder::class);
+        $this->call(TopicsTableSeeder::class);
     }
 }
