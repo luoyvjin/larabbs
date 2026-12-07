@@ -9,6 +9,7 @@ use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\Auth\ConfirmPasswordController;
 use App\Http\Controllers\Auth\VerificationController;
 use App\Http\Controllers\UsersController;
+use App\Http\Controllers\TopicsController;
 
 Route::get('/', [PagesController::class, 'root'])->name('root');
 
@@ -37,3 +38,5 @@ Route::get('email/verify/{id}/{hash}', [VerificationController::class, 'verify']
 Route::post('email/resend', [VerificationController::class, 'resend'])->name('verification.resend');
 
 Route::resource('users', UsersController::class)->only(['show', 'update', 'edit']);
+
+Route::resource('topics', TopicsController::class)->only(['index', 'show', 'create', 'store', 'update', 'edit', 'destroy']);
