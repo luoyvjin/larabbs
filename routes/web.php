@@ -43,6 +43,9 @@ Route::resource('users', UsersController::class)->only(['show', 'update', 'edit'
 // 话题图片上传
 Route::post('upload_image', [TopicsController::class, 'uploadImage'])->name('topics.upload_image');
 
-Route::resource('topics', TopicsController::class)->only(['index', 'show', 'create', 'store', 'update', 'edit', 'destroy']);
+Route::resource('topics', TopicsController::class)->only(['index', 'create', 'store', 'update', 'edit', 'destroy']);
 
 Route::resource('categories', CategoriesController::class)->only(['show']);
+
+// SEO 友好 URL：slug 可选，兼容无 slug 的旧数据
+Route::get('topics/{topic}/{slug?}', [TopicsController::class, 'show'])->name('topics.show');
