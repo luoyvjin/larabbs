@@ -11,6 +11,7 @@ use App\Http\Controllers\Auth\VerificationController;
 use App\Http\Controllers\UsersController;
 use App\Http\Controllers\TopicsController;
 use App\Http\Controllers\CategoriesController;
+use App\Http\Controllers\RepliesController;
 
 Route::get('/', [PagesController::class, 'root'])->name('root');
 
@@ -49,3 +50,4 @@ Route::resource('categories', CategoriesController::class)->only(['show']);
 
 // SEO 友好 URL：slug 可选，兼容无 slug 的旧数据
 Route::get('topics/{topic}/{slug?}', [TopicsController::class, 'show'])->name('topics.show');
+Route::resource('replies', RepliesController::class)->only(['index', 'show', 'create', 'store', 'update', 'edit', 'destroy']);

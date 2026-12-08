@@ -17,5 +17,6 @@ class DatabaseSeeder extends Seeder
         // 顺序不能反：话题需要引用用户作为作者
         $this->call(UsersTableSeeder::class);
         $this->call(TopicsTableSeeder::class);
+        $this->call(RepliesTableSeeder::class);
     }
 }
