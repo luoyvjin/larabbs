@@ -43,8 +43,8 @@
           </div>
 
           <div class="mb-3">
-            <textarea name="body" class="form-control" id="editor" rows="6" placeholder="请填入至少三个字符的内容。"
-              required>{{ old('body', $topic->body) }}</textarea>
+            {{-- 不能加 required：Simditor 在 submit 事件才同步内容，原生校验会在同步前拦下提交 --}}
+            <textarea name="body" class="form-control" id="editor" rows="6" placeholder="请填入至少三个字符的内容。">{{ old('body', $topic->body) }}</textarea>
           </div>
 
           <div class="well well-sm">
@@ -56,3 +56,22 @@
     </div>
   </div>
 @endsection
+
+@section('styles')
+<link rel="stylesheet" type="text/css" href="{{ asset('css/simditor.css') }}">
+@stop
+
+@section('scripts')
+{{-- Vite 的 app.js 是 module（延迟执行），这里加 defer 保证 jQuery 挂载发生在 Simditor 脚本之前 --}}
+<script type="text/javascript" defer src="{{ asset('js/module.js') }}"></script>
+<script type="text/javascript" defer src="{{ asset('js/hotkeys.js') }}"></script>
+<script type="text/javascript" defer src="{{ asset('js/uploader.js') }}"></script>
+<script type="text/javascript" defer src="{{ asset('js/simditor.js') }}"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    new Simditor({
+      textarea: $('#editor'),
+    });
+  });
+</script>
+@stop

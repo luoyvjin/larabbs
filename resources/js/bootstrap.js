@@ -1,6 +1,10 @@
 import _ from 'lodash';
 window._ = _;
 
+// Simditor 依赖 jQuery，挂到全局供发帖页的编辑器脚本使用
+import $ from 'jquery';
+window.$ = window.jQuery = $;
+
 /**
  * We'll load the axios HTTP library which allows us to easily issue requests
  * to our Laravel back-end. This library automatically handles sending the

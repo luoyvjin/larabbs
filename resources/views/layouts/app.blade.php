@@ -9,6 +9,7 @@
     <title>@yield('title', 'LaraBBS') - Laravel 进阶教程</title>
 
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
+    @yield('styles')
 </head>
 
 <body>
@@ -23,6 +24,8 @@
 
         @include('layouts._footer')
     </div>
+
+    @yield('scripts')
 </body>
 
 </html>
