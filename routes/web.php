@@ -50,4 +50,4 @@ Route::resource('categories', CategoriesController::class)->only(['show']);
 
 // SEO 友好 URL：slug 可选，兼容无 slug 的旧数据
 Route::get('topics/{topic}/{slug?}', [TopicsController::class, 'show'])->name('topics.show');
-Route::resource('replies', RepliesController::class)->only(['index', 'show', 'create', 'store', 'update', 'edit', 'destroy']);
+Route::resource('replies', RepliesController::class)->only(['store', 'destroy']);
