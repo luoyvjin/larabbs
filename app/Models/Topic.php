@@ -58,4 +58,11 @@ class Topic extends Model
     {
         return route('topics.show', array_merge([$this->id, $this->slug], $params));
     }
+
+    public function updateReplyCount()
+    {
+        // 直接走 SQL COUNT，避免关系缓存拿到删除前的旧集合
+        $this->reply_count = $this->replies()->count();
+        $this->save();
+    }
 }
