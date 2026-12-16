@@ -4,6 +4,8 @@ namespace App\Providers;
 
 // use Illuminate\Support\Facades\Gate;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
+use Illuminate\Support\Facades\Auth;
+use Laravel\Horizon\Horizon;
 
 class AuthServiceProvider extends ServiceProvider
 {
@@ -27,6 +29,10 @@ class AuthServiceProvider extends ServiceProvider
     {
         $this->registerPolicies();
 
-        //
+        // Horizon 面板仅站长可访问
+        Horizon::auth(function ($request) {
+            // 未登录直接拒绝，避免 Auth::user() 为 null 时报错
+            return Auth::check() && Auth::user()->hasRole('Founder');
+        });
     }
 }
