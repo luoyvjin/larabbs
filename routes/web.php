@@ -16,6 +16,9 @@ use App\Http\Controllers\NotificationsController;
 
 Route::get('/', [PagesController::class, 'root'])->name('root');
 
+// 无权限访问后台的提醒页面
+Route::get('permission-denied', [PagesController::class, 'permissionDenied'])->name('permission-denied');
+
 // 用户身份验证相关的路由
 Route::get('login', [LoginController::class, 'showLoginForm'])->name('login');
 Route::post('login', [LoginController::class, 'login']);
