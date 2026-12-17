@@ -14,7 +14,7 @@ use App\Http\Controllers\CategoriesController;
 use App\Http\Controllers\RepliesController;
 use App\Http\Controllers\NotificationsController;
 
-Route::get('/', [PagesController::class, 'root'])->name('root');
+Route::get('/', [TopicsController::class, 'index'])->name('root');
 
 // 无权限访问后台的提醒页面
 Route::get('permission-denied', [PagesController::class, 'permissionDenied'])->name('permission-denied');
