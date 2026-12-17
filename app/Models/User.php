@@ -17,6 +17,8 @@ class User extends Authenticatable implements MustVerifyEmail
 {
     use HasApiTokens, HasFactory, MustVerifyEmailTrait;
 
+    use Traits\ActiveUserHelper;
+
     use HasRoles;
 
     use Notifiable {
