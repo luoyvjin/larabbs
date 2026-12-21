@@ -11,6 +11,10 @@
         {
             "type": "vcs",
             "url": "https://github.com/lex111/sudo-su.git"
+        },
+        {
+            "type": "gitlab",
+            "url": "https://git.papamk.com/xgrit/nova"
         }
     ],
     "require": {
@@ -18,10 +22,13 @@
         "guzzlehttp/guzzle": "^7.2",
         "laravel/framework": "^9.19",
         "laravel/horizon": "~5.9",
+        "laravel/nova": "3.31.0",
         "laravel/sanctum": "^3.0",
         "laravel/tinker": "^2.7",
+        "laravel/ui": "^3.3",
         "mews/captcha": "~3.0",
         "mews/purifier": "~3.3",
+        "nesbot/carbon": "2.71.0",
         "overtrue/laravel-lang": "~6.0",
         "overtrue/pinyin": "~4.0",
         "predis/predis": "~1.1",
@@ -35,7 +42,6 @@
         "fakerphp/faker": "^1.9.1",
         "laravel/pint": "^1.0",
         "laravel/sail": "^1.0.1",
-        "laravel/ui": "^4.6",
         "mockery/mockery": "^1.4.4",
         "nunomaduro/collision": "^6.1",
         "phpunit/phpunit": "^9.5.10",
