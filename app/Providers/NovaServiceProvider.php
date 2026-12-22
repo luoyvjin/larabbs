@@ -27,9 +27,9 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
     protected function routes()
     {
         Nova::routes()
-                ->withAuthenticationRoutes()
-                ->withPasswordResetRoutes()
-                ->register();
+            ->withAuthenticationRoutes()
+            ->withPasswordResetRoutes()
+            ->register();
     }
 
     /**
@@ -43,7 +43,7 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
     {
         Gate::define('viewNova', function ($user) {
             return in_array($user->email, [
-                //
+                'summer@example.com',
             ]);
         });
     }
@@ -56,7 +56,10 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
     protected function cards()
     {
         return [
-            new Help,
+            (new \App\Nova\Metrics\UsersCount)->width('1/2'),
+            (new \App\Nova\Metrics\UsersTrend)->width('1/2'),
+            (new \App\Nova\Metrics\TopicsCount)->width('1/2'),
+            (new \App\Nova\Metrics\TopicsTrend)->width('1/2'),
         ];
     }
 
@@ -77,7 +80,9 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
      */
     public function tools()
     {
-        return [];
+        return [
+            \Vyuldashev\NovaPermission\NovaPermissionTool::make(),
+        ];
     }
 
     /**
