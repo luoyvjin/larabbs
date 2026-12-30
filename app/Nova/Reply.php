@@ -12,6 +12,11 @@ class Reply extends Resource
     public static $model = \App\Models\Reply::class;
     public static $title = 'content';
     public static $search = ['content'];
+
+    public static $searchRelations = [                 // ← 新增：关联表字段
+        'user' => ['name'],                            //   作者名
+        'topic' => ['title'],                          //   话题标题
+    ];
     public static $group = '内容管理';
 
     public static function label()
@@ -24,15 +29,7 @@ class Reply extends Resource
         return '回复';
     }
 
-    // 搜索支持：评论内容 / 作者名称 / 话题标题
-    protected static function applySearch($query, $search)
-    {
-        return $query->where(function ($q) use ($search) {
-            $q->where('content', 'like', "%{$search}%")
-                ->orWhereHas('user', fn($u) => $u->where('name', 'like', "%{$search}%"))
-                ->orWhereHas('topic', fn($t) => $t->where('title', 'like', "%{$search}%"));
-        });
-    }
+
 
     public function fields(Request $request)
     {

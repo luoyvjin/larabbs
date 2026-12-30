@@ -6,9 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>@yield('title', 'LaraBBS') - {{ setting('site_name', 'Laravel 进阶教程') }}</title>
-    <meta name="description" content="@yield('description', setting('seo_description', 'LaraBBS 爱好者社区。'))" />
-    <meta name="keywords" content="@yield('keyword', setting('seo_keyword', 'LaraBBS,社区,论坛,开发者论坛'))" />
+    <title>@yield('title', 'LaraBBS') - {{ nova_get_setting('site_name', 'Laravel 进阶教程') }}</title>
+    <meta name="description" content="@yield('description', nova_get_setting('seo_description', 'LaraBBS 爱好者社区。'))" />
+    <meta name="keywords" content="@yield('keyword', nova_get_setting('seo_keyword', 'LaraBBS,社区,论坛,开发者论坛'))" />
 
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
     @yield('styles')

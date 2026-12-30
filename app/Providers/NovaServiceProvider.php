@@ -17,7 +17,15 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
     public function boot()
     {
         parent::boot();
+
+        \OptimistDigital\NovaSettings\NovaSettings::addSettingsFields([
+            \Laravel\Nova\Fields\Text::make('站点名称', 'site_name')->rules('required', 'max:50'),
+            \Laravel\Nova\Fields\Text::make('联系邮箱', 'contact_email')->rules('nullable', 'email', 'max:50'),
+            \Laravel\Nova\Fields\Textarea::make('SEO - Description', 'seo_description')->rules('nullable', 'max:250'),
+            \Laravel\Nova\Fields\Textarea::make('SEO - Keywords', 'seo_keyword')->rules('nullable', 'max:250'),
+        ]);
     }
+
 
     /**
      * Register the Nova routes.
@@ -82,6 +90,7 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
     {
         return [
             \Vyuldashev\NovaPermission\NovaPermissionTool::make(),
+            new \OptimistDigital\NovaSettings\NovaSettings,
         ];
     }
 

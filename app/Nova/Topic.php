@@ -13,7 +13,15 @@ class Topic extends Resource
     public static $model = \App\Models\Topic::class;
     public static $title = 'title';
     public static $search = ['title'];
+
+    public static $searchRelations = [                 // ← 新增：关联表字段
+        'user' => ['name'],                            //   作者名（关联 user 表的 name）
+        'category' => ['name'],                        //   分类名（关联 category 表的 name）
+    ];
+
     public static $group = '内容管理';
+
+
 
     public static function label()
     {
@@ -25,15 +33,7 @@ class Topic extends Resource
         return '话题';
     }
 
-    // 搜索支持：标题 / 作者名称 / 分类名称
-    protected static function applySearch($query, $search)
-    {
-        return $query->where(function ($q) use ($search) {
-            $q->where('title', 'like', "%{$search}%")
-                ->orWhereHas('user', fn($u) => $u->where('name', 'like', "%{$search}%"))
-                ->orWhereHas('category', fn($c) => $c->where('name', 'like', "%{$search}%"));
-        });
-    }
+
 
     public function fields(Request $request)
     {

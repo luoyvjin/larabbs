@@ -1,0 +1,7 @@
+{
+    "novaSettings.navigationItemTitle": "站点设置",
+    "novaSettings.saveButtonText": "保存设置",
+    "novaSettings.noSettingsFieldsText": "尚未定义任何设置字段。",
+    "novaSettings.settingsSuccessToast": "设置已成功更新",
+    "novaSettings.general": "常规"
+}
