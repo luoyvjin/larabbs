@@ -63,11 +63,13 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
      */
     protected function cards()
     {
+        $chartService = new \App\Services\ChartService();
+
         return [
             (new \App\Nova\Metrics\UsersCount)->width('1/2'),
-            (new \App\Nova\Metrics\UsersTrend)->width('1/2'),
             (new \App\Nova\Metrics\TopicsCount)->width('1/2'),
-            (new \App\Nova\Metrics\TopicsTrend)->width('1/2'),
+            $chartService->getUserWeekChart(),
+            $chartService->getTopicWeekChart(),
         ];
     }
 
